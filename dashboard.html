@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CuRaTED</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Mono:wght@400;700&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-canvas"></div>
+    
+    <header>
+        <div class="logo">CuRaTED</div>
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="features.html">FEATURES</a>
+            <a href="gamification.html">GAMIFY</a>
+            <a href="audience.html">WHO'S IT FOR</a>
+            <a href="dashboard.html" class="active">DASHBOARD</a>
+        </nav>
+    </header>
+
+    <section class="dashboard-hero">
+        <div class="welcome-banner">
+            <h1>WELCOME, LEARNER!</h1>
+            <p>Your English mastery journey starts here</p>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-info">
+                    <div class="stat-label">Level</div>
+                    <div class="stat-value" id="userLevel">1</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💎</div>
+                <div class="stat-info">
+                    <div class="stat-label">XP</div>
+                    <div class="stat-value" id="userXP">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-info">
+                    <div class="stat-label">Streak</div>
+                    <div class="stat-value" id="userStreak">0</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📚</div>
+                <div class="stat-info">
+                    <div class="stat-label">Words</div>
+                    <div class="stat-value" id="userWords">0</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-content">
+        <div class="dashboard-grid">
+            <!-- Daily Challenge -->
+            <div class="dashboard-module daily-challenge">
+                <h2>🎯 TODAY'S CHALLENGE</h2>
+                <div class="challenge-content">
+                    <h3>Master 5 Business Vocabulary Words</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="dailyProgress" style="width: 0%"></div>
+                    </div>
+                    <p class="progress-text"><span id="dailyCount">0</span>/5 completed</p>
+                    <button class="action-btn" onclick="startChallenge()">Start Challenge</button>
+                </div>
+            </div>
+
+            <!-- Learning Modules -->
+            <div class="dashboard-module learning-modules">
+                <h2>📚 LEARNING PATHS</h2>
+                <div class="module-list">
+                    <div class="module-item" onclick="selectModule('vocabulary')">
+                        <div class="module-icon">📖</div>
+                        <div class="module-info">
+                            <h4>Vocabulary Builder</h4>
+                            <p>Expand your word power</p>
+                        </div>
+                        <div class="module-arrow">→</div>
+                    </div>
+                    <div class="module-item" onclick="selectModule('grammar')">
+                        <div class="module-icon">✏️</div>
+                        <div class="module-info">
+                            <h4>Grammar Mastery</h4>
+                            <p>Perfect your structure</p>
+                        </div>
+                        <div class="module-arrow">→</div>
+                    </div>
+                    <div class="module-item" onclick="selectModule('speaking')">
+                        <div class="module-icon">🎤</div>
+                        <div class="module-info">
+                            <h4>Speaking Practice</h4>
+                            <p>Build confidence</p>
+                        </div>
+                        <div class="module-arrow">→</div>
+                    </div>
+                    <div class="module-item" onclick="selectModule('writing')">
+                        <div class="module-icon">✍️</div>
+                        <div class="module-info">
+                            <h4>Writing Excellence</h4>
+                            <p>Craft perfect messages</p>
+                        </div>
+                        <div class="module-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Your Collection -->
+            <div class="dashboard-module collection">
+                <h2>🎮 YOUR COLLECTION</h2>
+                <div class="collection-tabs">
+                    <button class="tab-btn active" onclick="showTab('pets')">Pets</button>
+                    <button class="tab-btn" onclick="showTab('vehicles')">Vehicles</button>
+                    <button class="tab-btn" onclick="showTab('houses')">Houses</button>
+                </div>
+                <div class="collection-content" id="collectionContent">
+                    <div class="collection-grid">
+                        <div class="collection-item locked">
+                            <div class="item-icon">🐶</div>
+                            <p>Puppy Pal</p>
+                            <span class="lock-badge">Level 1</span>
+                        </div>
+                        <div class="collection-item locked">
+                            <div class="item-icon">🐱</div>
+                            <p>Smart Cat</p>
+                            <span class="lock-badge">Level 5</span>
+                        </div>
+                        <div class="collection-item locked">
+                            <div class="item-icon">🦊</div>
+                            <p>Clever Fox</p>
+                            <span class="lock-badge">Level 10</span>
+                        </div>
+                        <div class="collection-item locked">
+                            <div class="item-icon">🦁</div>
+                            <p>Majestic Lion</p>
+                            <span class="lock-badge">Level 20</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="dashboard-module achievements">
+                <h2>🏆 ACHIEVEMENTS</h2>
+                <div class="achievement-list">
+                    <div class="achievement-item locked">
+                        <div class="achievement-icon">🎓</div>
+                        <div class="achievement-info">
+                            <h4>First Steps</h4>
+                            <p>Complete your first lesson</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item locked">
+                        <div class="achievement-icon">🔥</div>
+                        <div class="achievement-info">
+                            <h4>On Fire!</h4>
+                            <p>Maintain a 7-day streak</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item locked">
+                        <div class="achievement-icon">📚</div>
+                        <div class="achievement-info">
+                            <h4>Word Master</h4>
+                            <p>Learn 100 new words</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item locked">
+                        <div class="achievement-icon">⚡</div>
+                        <div class="achievement-info">
+                            <h4>Speed Learner</h4>
+                            <p>Complete 10 challenges in one day</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="dashboard-module leaderboard">
+                <h2>🏅 GLOBAL LEADERBOARD</h2>
+                <div class="leaderboard-list">
+                    <div class="leaderboard-item">
+                        <span class="rank gold">1</span>
+                        <span class="username">WordMaster99</span>
+                        <span class="score">15,420 XP</span>
+                    </div>
+                    <div class="leaderboard-item">
+                        <span class="rank silver">2</span>
+                        <span class="username">EnglishPro</span>
+                        <span class="score">14,890 XP</span>
+                    </div>
+                    <div class="leaderboard-item">
+                        <span class="rank bronze">3</span>
+                        <span class="username">VocabKing</span>
+                        <span class="score">13,560 XP</span>
+                    </div>
+                    <div class="leaderboard-item">
+                        <span class="rank">4</span>
+                        <span class="username">StudyNinja</span>
+                        <span class="score">12,340 XP</span>
+                    </div>
+                    <div class="leaderboard-item you">
+                        <span class="rank">---</span>
+                        <span class="username">You</span>
+                        <span class="score">0 XP</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Modal -->
+    <div id="learningModal" class="modal">
+        <div class="modal-content learning-modal">
+            <span class="close" onclick="closeLearningModal()">&times;</span>
+            <div id="learningContent">
+                <h2>Select Your Learning Path</h2>
+                <p>Choose a module to begin your journey</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 CuRaTED. Powering English Communication Excellence.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Support</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Dashboard specific functionality
+        let userStats = {
+            level: 1,
+            xp: 0,
+            streak: 0,
+            words: 0,
+            dailyProgress: 0
+        };
+
+        function startChallenge() {
+            // Simulate starting a challenge
+            let count = 0;
+            const interval = setInterval(() => {
+                count++;
+                userStats.dailyProgress = count;
+                userStats.xp += 20;
+                userStats.words += 1;
+                
+                document.getElementById('dailyCount').textContent = count;
+                document.getElementById('dailyProgress').style.width = (count * 20) + '%';
+                document.getElementById('userXP').textContent = userStats.xp;
+                document.getElementById('userWords').textContent = userStats.words;
+                
+                if (count >= 5) {
+                    clearInterval(interval);
+                    alert('🎉 Challenge Complete! You earned 100 XP!');
+                    userStats.streak += 1;
+                    document.getElementById('userStreak').textContent = userStats.streak;
+                }
+            }, 1000);
+        }
+
+        function selectModule(moduleName) {
+            const modal = document.getElementById('learningModal');
+            const content = document.getElementById('learningContent');
+            
+            const modules = {
+                vocabulary: {
+                    title: '📖 Vocabulary Builder',
+                    description: 'Master essential words for professional communication',
+                    lessons: [
+                        'Business Terminology',
+                        'Academic Vocabulary',
+                        'Technical Terms',
+                        'Idioms and Phrases',
+                        'Advanced Expressions'
+                    ]
+                },
+                grammar: {
+                    title: '✏️ Grammar Mastery',
+                    description: 'Perfect your sentence structure and usage',
+                    lessons: [
+                        'Verb Tenses',
+                        'Complex Sentences',
+                        'Conditional Forms',
+                        'Active vs Passive',
+                        'Articles and Determiners'
+                    ]
+                },
+                speaking: {
+                    title: '🎤 Speaking Practice',
+                    description: 'Build confidence in oral communication',
+                    lessons: [
+                        'Pronunciation Practice',
+                        'Conversation Skills',
+                        'Presentation Techniques',
+                        'Interview Preparation',
+                        'Debate and Discussion'
+                    ]
+                },
+                writing: {
+                    title: '✍️ Writing Excellence',
+                    description: 'Craft clear and compelling written messages',
+                    lessons: [
+                        'Email Writing',
+                        'Report Creation',
+                        'Essay Composition',
+                        'Creative Writing',
+                        'Professional Documents'
+                    ]
+                }
+            };
+            
+            const moduleData = modules[moduleName];
+            
+            content.innerHTML = `
+                <h2>${moduleData.title}</h2>
+                <p>${moduleData.description}</p>
+                <div class="lesson-list">
+                    ${moduleData.lessons.map((lesson, index) => `
+                        <div class="lesson-item" onclick="startLesson('${moduleName}', ${index})">
+                            <span class="lesson-number">${index + 1}</span>
+                            <span class="lesson-name">${lesson}</span>
+                            <span class="lesson-status">Start →</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        function startLesson(module, lessonIndex) {
+            alert(`Starting lesson ${lessonIndex + 1} in ${module}! 🚀\n\nThis is where the actual learning content would appear.`);
+            closeLearningModal();
+        }
+
+        function closeLearningModal() {
+            document.getElementById('learningModal').style.display = 'none';
+        }
+
+        function showTab(tabName) {
+            const content = document.getElementById('collectionContent');
+            const tabs = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const collections = {
+                pets: [
+                    { icon: '🐶', name: 'Puppy Pal', level: 1 },
+                    { icon: '🐱', name: 'Smart Cat', level: 5 },
+                    { icon: '🦊', name: 'Clever Fox', level: 10 },
+                    { icon: '🦁', name: 'Majestic Lion', level: 20 }
+                ],
+                vehicles: [
+                    { icon: '🚲', name: 'Basic Bike', level: 1 },
+                    { icon: '🏍️', name: 'Motorcycle', level: 8 },
+                    { icon: '🚗', name: 'Sports Car', level: 15 },
+                    { icon: '🚁', name: 'Helicopter', level: 30 }
+                ],
+                houses: [
+                    { icon: '🏠', name: 'Cottage', level: 1 },
+                    { icon: '🏘️', name: 'Modern Home', level: 12 },
+                    { icon: '🏰', name: 'Castle', level: 25 },
+                    { icon: '🏛️', name: 'Mansion', level: 40 }
+                ]
+            };
+            
+            const items = collections[tabName];
+            content.innerHTML = `
+                <div class="collection-grid">
+                    ${items.map(item => `
+                        <div class="collection-item locked">
+                            <div class="item-icon">${item.icon}</div>
+                            <p>${item.name}</p>
+                            <span class="lock-badge">Level ${item.level}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('learningModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
